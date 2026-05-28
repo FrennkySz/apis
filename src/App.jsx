@@ -320,63 +320,63 @@ function App() {
     const startTime = Date.now();
 
     try {
-      let fetchUrl = `/api/alqanime/${endpointId}`;
-      if (endpointId === 'manga') fetchUrl = `/api/komiku/manga`;
-      if (endpointId === 'manhwa') fetchUrl = `/api/komiku/manhwa`;
-      if (endpointId === 'manhua') fetchUrl = `/api/komiku/manhua`;
-      if (endpointId === 'webtoons-trending') fetchUrl = `/api/webtoons/trending`;
-      if (endpointId === 'webtoons-popular') fetchUrl = `/api/webtoons/popular`;
+      let fetchUrl = `/api/v1/alqanime/${endpointId}`;
+      if (endpointId === 'manga') fetchUrl = `/api/v1/komiku/manga`;
+      if (endpointId === 'manhwa') fetchUrl = `/api/v1/komiku/manhwa`;
+      if (endpointId === 'manhua') fetchUrl = `/api/v1/komiku/manhua`;
+      if (endpointId === 'webtoons-trending') fetchUrl = `/api/v1/webtoons/trending`;
+      if (endpointId === 'webtoons-popular') fetchUrl = `/api/v1/webtoons/popular`;
       // For webtoons detail, append the link query parameter
       if (endpointId === 'webtoons-detail') {
         const linkParam = endpoints['webtoons-detail'].linkInput || '';
-        fetchUrl = `/api/webtoons/detail?link=${encodeURIComponent(linkParam)}`;
+        fetchUrl = `/api/v1/webtoons/detail?link=${encodeURIComponent(linkParam)}`;
       }
       // For webtoons reading (viewer), append the link query parameter
       if (endpointId === 'webtoons-reading') {
         const linkParam = endpoints['webtoons-reading'].linkInput || '';
-        fetchUrl = `/api/webtoons/reading?link=${encodeURIComponent(linkParam)}`;
+        fetchUrl = `/api/v1/webtoons/reading?link=${encodeURIComponent(linkParam)}`;
       }
       // For webtoons schedule
-      if (endpointId === 'webtoons-schedule') fetchUrl = `/api/webtoons/schedule`;
+      if (endpointId === 'webtoons-schedule') fetchUrl = `/api/v1/webtoons/schedule`;
       // For webtoons search
       if (endpointId === 'webtoons-search') {
         const queryParam = endpoints['webtoons-search'].queryInput || '';
-        fetchUrl = `/api/webtoons/search?q=${encodeURIComponent(queryParam)}`;
+        fetchUrl = `/api/v1/webtoons/search?q=${encodeURIComponent(queryParam)}`;
       }
       // For webtoons completed
       if (endpointId === 'webtoons-completed') {
-        fetchUrl = `/api/webtoons/completed`;
+        fetchUrl = `/api/v1/webtoons/completed`;
       }
 
       // For alqanime detail, append the link query parameter
       if (endpointId === 'alqanime-detail') {
         const linkParam = endpoints['alqanime-detail'].linkInput || '';
-        fetchUrl = `/api/alqanime/detail?link=${encodeURIComponent(linkParam)}`;
+        fetchUrl = `/api/v1/alqanime/detail?link=${encodeURIComponent(linkParam)}`;
       }
       // For komiku detail, append the link query parameter
       if (endpointId === 'detail') {
         const linkParam = endpoints['detail'].linkInput || '';
-        fetchUrl = `/api/komiku/detail?link=${encodeURIComponent(linkParam)}`;
+        fetchUrl = `/api/v1/komiku/detail?link=${encodeURIComponent(linkParam)}`;
       }
       // For komiku chapter, append the link query parameter
       if (endpointId === 'chapter') {
         const linkParam = endpoints['chapter'].linkInput || '';
-        fetchUrl = `/api/komiku/chapter?link=${encodeURIComponent(linkParam)}`;
+        fetchUrl = `/api/v1/komiku/chapter?link=${encodeURIComponent(linkParam)}`;
       }
       // For komiku search, append the query parameter
       if (endpointId === 'search') {
         const queryParam = endpoints['search'].queryInput || '';
-        fetchUrl = `/api/komiku/search?q=${encodeURIComponent(queryParam)}`;
+        fetchUrl = `/api/v1/komiku/search?q=${encodeURIComponent(queryParam)}`;
       }
       // For popular, append the page query parameter if provided
       if (endpointId === 'popular') {
         const pageParam = endpoints['popular'].pageInput || 1;
-        fetchUrl = `/api/alqanime/popular?page=${pageParam}`;
+        fetchUrl = `/api/v1/alqanime/popular?page=${pageParam}`;
       }
       // For alqanime search, append the query parameter
       if (endpointId === 'anime-search') {
         const queryParam = endpoints['anime-search'].queryInput || '';
-        fetchUrl = `/api/alqanime/search?q=${encodeURIComponent(queryParam)}`;
+        fetchUrl = `/api/v1/alqanime/search?q=${encodeURIComponent(queryParam)}`;
       }
       const res = await fetch(fetchUrl);
       const duration = Date.now() - startTime;

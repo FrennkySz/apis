@@ -9,10 +9,9 @@ const vercelApiPlugin = () => ({
       const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
       if (url.pathname.startsWith('/api/')) {
         const apiPath = url.pathname;
-        const relativeFilePath = `.${apiPath}.js`;
 
         try {
-          const module = await server.ssrLoadModule(relativeFilePath);
+          const module = await server.ssrLoadModule('./api/index.js');
           const handler = module.default;
 
           req.query = Object.fromEntries(url.searchParams);
